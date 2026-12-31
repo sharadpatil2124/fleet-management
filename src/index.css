@@ -1,0 +1,65 @@
+/* Tailwind entry point. This file only loads Tailwind and names the design tokens;
+   all styling is done with utility classes in the components. */
+@import "tailwindcss";
+
+/* Screens with little height, and with plenty of it. */
+@custom-variant short (@media (max-height: 639px));
+@custom-variant tall (@media (min-height: 800px));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #fffaf5;
+  --color-surface: #ffffff;
+  --color-tile: #fff3e8;
+  --color-line: #f4e3d4;
+  --color-field: #e6cfbd;
+  --color-ink: #1f1a17;
+  --color-muted: #6f625a;
+
+  /* Orange: `brand` carries white text, `deep` is for orange text, `glow` is only for decoration. */
+  --color-brand: #cc4e00;
+  --color-brand-hover: #b04300;
+  --color-brand-soft: #ffe6d0;
+  --color-deep: #a83f00;
+  --color-glow: #ff7a1a;
+
+  --color-good: #15803d;
+  --color-good-soft: #dcfce7;
+  --color-warn: #7a5200;
+  --color-warn-soft: #fdf0c4;
+  --color-bad: #c42b2b;
+  --color-bad-soft: #fee7e7;
+
+  --color-income: #e8650a;
+  --color-cost: #8f3d0a;
+
+  --shadow-card: 0 1px 2px rgb(120 53 15 / 0.05), 0 2px 8px rgb(120 53 15 / 0.04);
+  --shadow-lift: 0 4px 10px rgb(120 53 15 / 0.07), 0 14px 32px rgb(120 53 15 / 0.1);
+  --shadow-pop: 0 8px 30px rgb(80 35 10 / 0.18);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The same tokens for dark mode. */
+@layer theme {
+  :root.dark {
+    color-scheme: dark;
+    --color-canvas: #15110e;
+    --color-surface: #1e1915;
+    --color-tile: #2a231d;
+    --color-line: #3a3028;
+    --color-field: #55483d;
+    --color-ink: #f6efe9;
+    --color-muted: #b8aa9f;
+    --color-brand-soft: #4a270d;
+    --color-deep: #ffb27a;
+    --color-good: #7ddb92;
+    --color-good-soft: #17351f;
+    --color-warn: #f3cb6b;
+    --color-warn-soft: #3b2f0e;
+    --color-bad: #ff9b94;
+    --color-bad-soft: #481f1b;
+    --color-income: #ee7518;
+    --color-cost: #a24e1b;
+  }
+}
